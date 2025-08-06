@@ -1,0 +1,15 @@
+/* src/assets/styles/index.css */
+body {
+  margin: 0;
+  /* Default font for all paragraph text */
+  font-family: 'Open Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8f9fa; /* A light background for the body */
+}
+
+/* Set Poppins for all headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}

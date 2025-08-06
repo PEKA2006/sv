@@ -1,0 +1,112 @@
+/* src/pages/AdminDashboard.css */
+
+.admin-dashboard-page {
+    padding: 60px 0; /* Reduced padding for a tighter look */
+    min-height: 100vh;
+    background-color: #f4f7f6; /* A softer, more modern light gray */
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 20px;
+}
+
+/* New styles for branding in the header */
+.dashboard-branding {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-logo {
+    height: 50px;
+}
+
+.dashboard-header h1 {
+    font-weight: 700;
+    color: #212529;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+/* New styles for the welcome message */
+.welcome-message {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+.welcome-message h4 {
+    font-weight: 600;
+}
+.welcome-message p {
+    margin: 0;
+    color: #6c757d;
+}
+
+/* New styles to make the entire card a link */
+.dashboard-card-link {
+    text-decoration: none;
+}
+
+/* Redesigned dashboard cards */
+.dashboard-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    border: 1px solid #e9ecef;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(13, 110, 253, 0.1);
+    border-color: #0D6EFD;
+}
+
+.card-icon-wrapper {
+    font-size: 2.5rem;
+    color: #0D6EFD; /* Primary Blue */
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-card h4 {
+    font-weight: 600;
+    color: #212529;
+}
+
+.dashboard-card p {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+/* Updated logout button for better aesthetics */
+.btn-logout {
+    background-color: transparent;
+    color: #dc3545;
+    border: 2px solid #dc3545;
+    font-weight: 600;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.3s ease;
+}
+.btn-logout:hover {
+    background-color: #dc3545;
+    color: white;
+}
+/* Hide the text on smaller screens for a cleaner look */
+@media (max-width: 576px) {
+    .btn-logout span {
+        display: none;
+    }
+}

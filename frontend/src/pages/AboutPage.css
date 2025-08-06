@@ -1,0 +1,139 @@
+/* src/pages/AboutPage.css - FINAL CORRECTED VERSION */
+
+/* Generic styles for padding and titles */
+.section-padding {
+  padding: 80px 0;
+}
+.section-title {
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #212529;
+}
+.section-intro {
+  font-size: 1.1rem;
+  color: #6c757d;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.bg-light {
+    background-color: #f8f9fa;
+}
+
+/* --- 1. HERO SECTION - NEW AND SIMPLIFIED STYLES --- */
+.about-hero-section {
+  padding: 100px 0;
+  background-color: #ffffff !important; /* Use !important to force override */
+  text-align: center;
+}
+.about-hero-section .hero-title {
+  color: #0D6EFD; /* Primary Blue */
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+.about-hero-section .hero-subtitle {
+  max-width: 700px;
+  margin: 1rem auto 0 auto;
+  font-size: 1.2rem;
+  color: #6c757d; /* Standard dark text for readability */
+}
+/* --- END OF HERO SECTION CORRECTION --- */
+
+
+/* 2. OUR STORY SECTION */
+.about-page .our-story-section {
+    padding: 80px 0;
+}
+.about-page .text-muted {
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+/* 3. MISSION & VISION */
+.mission-vision-card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e9ecef;
+}
+.quote-icon {
+  font-size: 6rem;
+  color: #FFC107;
+  opacity: 0.1;
+  position: absolute;
+  top: -10px;
+  left: -20px;
+  transform: rotate(-15deg);
+}
+.mission-vision-card h3 {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #0D6EFD;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+}
+.mission-vision-card p {
+  color: #6c757d;
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* 4. CORE VALUES SECTION */
+.value-card {
+  padding: 30px;
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+.value-icon {
+  font-size: 2.5rem;
+  color: #0D6EFD;
+  margin-bottom: 1rem;
+}
+.value-card h5 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.value-card p {
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+/* 5. FINAL CTA SECTION */
+.final-cta-section {
+    background-color: #121212;
+    color: white;
+    padding: 80px 0;
+}
+.final-cta-section h2 {
+    color: white;
+}
+.btn-cta-hero {
+  background-color: #FFC107;
+  color: #121212;
+  border: 2px solid #FFC107;
+  border-radius: 50px;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.final-cta-section .btn-cta-hero:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #121212;
+}

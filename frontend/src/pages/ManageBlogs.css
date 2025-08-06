@@ -1,0 +1,87 @@
+/* src/pages/ManagePortfolio.css */
+
+.manage-portfolio-page {
+    padding: 60px 0;
+    min-height: 100vh;
+    background-color: #f4f7f6;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 20px;
+}
+.page-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+.btn-back {
+    background-color: #6c757d;
+    color: white;
+}
+.btn-back:hover {
+    background-color: #5a6268;
+    color: white;
+}
+
+.btn-add-new {
+    background-color: #0D6EFD;
+    color: white;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* Form Modal Styles (Identical to ManageBlogs) */
+.form-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6); display: flex; align-items: center;
+    justify-content: center; z-index: 1000;
+}
+.form-content {
+    background: white; padding: 40px; border-radius: 15px;
+    width: 90%; max-width: 700px; position: relative;
+}
+.btn-close-form {
+    position: absolute; top: 15px; right: 15px; background: transparent;
+    border: none; font-size: 1.5rem; cursor: pointer;
+}
+.form-content h3 { margin-bottom: 20px; }
+.form-content form input {
+    width: 100%; padding: 12px; margin-bottom: 15px;
+    border: 1px solid #ccc; border-radius: 8px;
+}
+.btn-submit-form {
+    width: 100%; padding: 12px; background-color: #0D6EFD;
+    color: white; border: none; border-radius: 8px; font-weight: 600;
+}
+
+/* Table Styles */
+.portfolio-list-table-wrapper {
+    background: white; padding: 30px; border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+.portfolio-list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.portfolio-list-table th,
+.portfolio-list-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+}
+.portfolio-list-table th { font-weight: 600; }
+.btn-action {
+    border: none; background: transparent; cursor: pointer;
+    font-size: 1.1rem; margin-right: 15px;
+}
+.btn-edit { color: #0D6EFD; }
+.btn-delete { color: #dc3545; }
+
+.error-message {
+    color: #dc3545; background: #f8d7da; border: 1px solid #f5c6cb;
+    padding: 10px; border-radius: 5px; margin-bottom: 20px;
+}
