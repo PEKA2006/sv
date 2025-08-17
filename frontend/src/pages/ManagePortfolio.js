@@ -1,87 +1,87 @@
-// src/pages/ManageBlogs.js
+// src/pages/ManagePortfolio.js
 import React, { useState, useEffect } from 'react';
-import api from '../api/api'; // Make sure you are using the centralized api
+import api from '../api/api';
 import { Link } from 'react-router-dom';
-import './ManageBlogs.css';
+import './ManagePortfolio.css';
 import { FaPlus, FaEdit, FaTrash, FaTimes } from 'react-icons/fa';
 
-const ManageBlogs = () => {
-    const [blogs, setBlogs] = useState([]);
+// Import animation components
+import { motion, AnimatePresence } from 'framer-motion';
+
+const ManagePortfolio = () => {
+    const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-
     const [isFormVisible, setIsFormVisible] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
+    const [editingItem, setEditingItem] = useState(null);
     
-    // We will store the entire blog object being edited, not just the ID
-    const [editingBlog, setEditingBlog] = useState(null);
+    // Add a categories array for the dropdown
+    const categories = ['Branding', 'Web Design', 'Marketing'];
 
     const [formData, setFormData] = useState({
         title: '',
-        shortDescription: '',
-        content: '',
+        category: categories[0], // Default to the first category
         imageUrl: ''
     });
 
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('authToken');
 
-    // Fetch all blogs
-    const fetchBlogs = async () => {
+    const fetchItems = async () => {
         try {
-            const response = await api.get('/api/blogs');
-            setBlogs(response.data);
-            setLoading(false);
+            setLoading(true);
+            const response = await api.get('/api/portfolio/images');
+            setItems(response.data);
         } catch (err) {
-            setError('Failed to fetch blogs.');
+            setError('Failed to fetch portfolio items.');
+            console.error(err);
+        } finally {
             setLoading(false);
         }
     };
 
     useEffect(() => {
-        fetchBlogs();
+        fetchItems();
     }, []);
 
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
+    const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
     const handleFormSubmit = async (e) => {
         e.preventDefault();
-        const config = { headers: { 'x-auth-token': token } };
+        const config = { headers: { Authorization: `Bearer ${token}` } };
+        const apiCall = isEditing 
+            ? api.put(`/api/portfolio/images/${editingItem._id}`, formData, config)
+            : api.post('/api/portfolio/images', formData, config);
 
         try {
-            if (isEditing) {
-                // Now we get the ID from the stored 'editingBlog' object
-                await api.put(`/api/blogs/${editingBlog._id}`, formData, config);
-            } else {
-                await api.post('/api/blogs', formData, config);
-            }
-            fetchBlogs(); // Refresh the list
+            await apiCall;
+            fetchItems();
             resetForm();
         } catch (err) {
-            setError('Failed to save blog post.');
+            setError('Failed to save portfolio item.');
+            console.error(err);
         }
     };
     
-    const handleEdit = (blog) => {
+    const handleEdit = (item) => {
         setIsEditing(true);
-        setEditingBlog(blog); // Store the entire blog object
+        setEditingItem(item);
         setFormData({
-            title: blog.title,
-            shortDescription: blog.shortDescription,
-            content: blog.content,
-            imageUrl: blog.imageUrl
+            title: item.title,
+            category: item.category,
+            imageUrl: item.imageUrl
         });
         setIsFormVisible(true);
     };
 
     const handleDelete = async (id) => {
-        if (window.confirm('Are you sure you want to delete this post?')) {
+        if (window.confirm('Are you sure you want to delete this item?')) {
             try {
-                await api.delete(`/api/blogs/${id}`, { headers: { 'x-auth-token': token } });
-                fetchBlogs(); // Refresh the list
+                await api.delete(`/api/portfolio/images/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+                fetchItems();
             } catch (err) {
-                setError('Failed to delete blog post.');
+                setError('Failed to delete portfolio item.');
+                console.error(err);
             }
         }
     };
@@ -89,68 +89,69 @@ const ManageBlogs = () => {
     const resetForm = () => {
         setIsFormVisible(false);
         setIsEditing(false);
-        setEditingBlog(null); // Clear the stored blog object
-        setFormData({ title: '', shortDescription: '', content: '', imageUrl: '' });
+        setEditingItem(null);
+        setFormData({ title: '', category: categories[0], imageUrl: '' });
     };
 
     return (
-        <div className="manage-blogs-page">
+        <div className="manage-portfolio-page">
             <div className="container">
                 <div className="page-header">
-                    <h1>Manage Blog Posts</h1>
-                    <Link to="/admin-dashboard" className="btn btn-back">Back to Dashboard</Link>
+                    <h1>Manage Portfolio</h1>
+                    <Link to="/admin/dashboard" className="btn btn-back">Back to Dashboard</Link>
                 </div>
 
                 <button onClick={() => { resetForm(); setIsFormVisible(true); }} className="btn btn-add-new">
-                    <FaPlus /> Add New Post
+                    <FaPlus className="me-2" /> Add New Item
                 </button>
 
                 {error && <p className="error-message">{error}</p>}
 
-                {isFormVisible && (
-                    <div className="form-modal">
-                        <div className="form-content">
-                            <button onClick={resetForm} className="btn-close-form"><FaTimes /></button>
-                            <h3>{isEditing ? 'Edit Post' : 'Add New Post'}</h3>
-                            <form onSubmit={handleFormSubmit}>
-                                <input type="text" name="title" value={formData.title} onChange={handleChange} placeholder="Title" required />
-                                <input type="text" name="imageUrl" value={formData.imageUrl} onChange={handleChange} placeholder="Image URL" required />
-                                <textarea name="shortDescription" value={formData.shortDescription} onChange={handleChange} placeholder="Short Description" required rows="3"></textarea>
-                                <textarea name="content" value={formData.content} onChange={handleChange} placeholder="Full Content" required rows="8"></textarea>
-                                <button type="submit" className="btn btn-submit-form">{isEditing ? 'Update Post' : 'Create Post'}</button>
-                            </form>
-                        </div>
-                    </div>
-                )}
-
-                <div className="blog-list-table-wrapper">
-                    {loading ? <p>Loading posts...</p> : (
-                        <table className="blog-list-table">
-                            <thead>
-                                <tr>
-                                    <th>Title</th>
-                                    <th>Date</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {blogs.map(blog => (
-                                    <tr key={blog._id}>
-                                        <td>{blog.title}</td>
-                                        <td>{new Date(blog.date).toLocaleDateString()}</td>
-                                        <td>
-                                            <button onClick={() => handleEdit(blog)} className="btn btn-action btn-edit"><FaEdit /></button>
-                                            <button onClick={() => handleDelete(blog._id)} className="btn btn-action btn-delete"><FaTrash /></button>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                <AnimatePresence>
+                    {isFormVisible && (
+                        <motion.div className="form-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                            <motion.div className="form-content" initial={{ scale: 0.7 }} animate={{ scale: 1 }} exit={{ scale: 0.7 }}>
+                                <button onClick={resetForm} className="btn-close-form"><FaTimes /></button>
+                                <h3>{isEditing ? 'Edit Item' : 'Add New Item'}</h3>
+                                <form onSubmit={handleFormSubmit}>
+                                    <input type="text" name="title" value={formData.title} onChange={handleChange} placeholder="Title" required />
+                                    <input type="text" name="imageUrl" value={formData.imageUrl} onChange={handleChange} placeholder="Image URL" required />
+                                    <select name="category" value={formData.category} onChange={handleChange} required>
+                                        {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+                                    </select>
+                                    <button type="submit" className="btn btn-submit-form">{isEditing ? 'Update Item' : 'Create Item'}</button>
+                                </form>
+                            </motion.div>
+                        </motion.div>
                     )}
-                </div>
+                </AnimatePresence>
+
+                {loading ? <p>Loading items...</p> : (
+                    <motion.div layout className="portfolio-grid">
+                        <AnimatePresence>
+                            {items.map(item => (
+                                <motion.div layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} key={item._id}>
+                                    <div className="portfolio-card-admin">
+                                        <img src={item.imageUrl} alt={item.title} className="portfolio-card-image" />
+                                        <div className="portfolio-card-overlay">
+                                            <div>
+                                                <h5 className="portfolio-card-title">{item.title}</h5>
+                                                <p className="portfolio-card-category">{item.category}</p>
+                                            </div>
+                                        </div>
+                                        <div className="portfolio-card-actions">
+                                            <button onClick={() => handleEdit(item)} className="btn btn-action btn-edit"><FaEdit /></button>
+                                            <button onClick={() => handleDelete(item._id)} className="btn btn-action btn-delete"><FaTrash /></button>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </AnimatePresence>
+                    </motion.div>
+                )}
             </div>
         </div>
     );
 };
 
-export default ManageBlogs;
+export default ManagePortfolio;

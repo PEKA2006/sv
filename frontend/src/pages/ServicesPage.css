@@ -1,35 +1,18 @@
-/* src/pages/ServicesPage.css */
-
-/* Generic styles */
-.section-padding {
-  padding: 80px 0;
+.services-page {
+    padding-top: 80px; /* Ensures content isn't hidden by the fixed navbar */
 }
-.section-title {
-  font-weight: 700;
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-  color: #212529;
-}
-.section-intro {
-  font-size: 1.1rem;
-  color: #6c757d;
-  max-width: 600px;
-}
-.text-start {
-    text-align: left !important;
-}
-.ps-0 {
-    padding-left: 0 !important;
-}
-.bg-light {
-    background-color: #f8f9fa;
-}
+.section-padding { padding: 80px 0; }
+.section-title { font-weight: 700; font-size: 2.5rem; margin-bottom: 1rem; color: #212529; }
+.section-intro { font-size: 1.1rem; color: #6c757d; max-width: 600px; }
+.bg-light { background-color: #f8f9fa; }
+.text-start { text-align: left !important; }
+.ps-0 { padding-left: 0 !important; }
 
 /* 1. HERO SECTION */
 .services-hero-section {
-  padding: 100px 0;
+  padding: 80px 0;
   text-align: center;
-  background-color: #f8f9fa; /* Light gray background added here */
+  background-color: #f8f9fa;
 }
 .services-hero-section .hero-title {
   color: #0D6EFD;
@@ -45,33 +28,31 @@
 
 /* 2. SERVICES GRID SECTION */
 .service-grid-card {
-  background: #ffffff;
+  background: linear-gradient(145deg, #ffffff, #f7f7f7);
   border: 1px solid #e9ecef;
   border-radius: 15px;
-  padding: 30px;
+  padding: 40px 30px;
   text-align: center;
   height: 100%;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .service-grid-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(13, 110, 253, 0.1);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(13, 110, 253, 0.15);
 }
 .grid-icon {
-  font-size: 2.5rem;
+  font-size: 3rem;
   color: #0D6EFD;
   margin-bottom: 1.5rem;
 }
-.service-grid-card h5 {
-  font-weight: 600;
-  color: #212529;
-}
-.service-grid-card p {
-  color: #6c757d;
-  font-size: 0.95rem;
-}
+.service-grid-card h5 { font-weight: 600; color: #212529; }
+.service-grid-card p { color: #6c757d; font-size: 0.95rem; }
 
 /* 3. DETAILED SERVICES SECTION */
+.detailed-services-section {
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+}
 .service-detail-item {
   margin-bottom: 100px; 
 }
@@ -79,35 +60,42 @@
   margin-bottom: 0;
 }
 .service-detail-item .img-fluid {
-    margin-top: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease;
 }
-@media (min-width: 992px) {
-    .service-detail-item .img-fluid {
-        margin-top: 0;
-    }
+.service-detail-item:hover .img-fluid {
+    transform: scale(1.05);
 }
-
 
 .service-features-list {
   list-style: none;
   padding-left: 0;
   margin-top: 2rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: 1fr; /* Stack on mobile first */
   gap: 1rem;
+}
+@media (min-width: 768px) {
+    .service-features-list {
+        grid-template-columns: repeat(2, 1fr); /* Two columns on tablets and up */
+    }
 }
 
 .service-features-list li {
   display: flex;
   align-items: center;
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: #343a40;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
 }
-
 .check-icon {
   color: #FFC107;
   font-size: 1.5rem;
-  margin-right: 10px;
+  margin-right: 15px;
   flex-shrink: 0;
 }
 
@@ -135,4 +123,33 @@
     background-color: #ffffff;
     border-color: #ffffff;
     color: #121212;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 991px) {
+    .services-hero-section .hero-title, .section-title {
+        font-size: 2.5rem;
+    }
+    .service-detail-item .img-fluid {
+        margin-top: 2rem;
+    }
+    .service-detail-item.row .col-lg-6 {
+        text-align: center;
+    }
+     .service-detail-item.row .section-intro.text-start {
+        text-align: center !important;
+        margin: 0 auto 1rem auto;
+     }
+}
+
+@media (max-width: 767px) {
+    .services-hero-section .hero-title, .section-title {
+        font-size: 2rem;
+    }
+    .services-hero-section .hero-subtitle, .section-intro {
+        font-size: 1rem;
+    }
+    .service-detail-item {
+        margin-bottom: 60px;
+    }
 }

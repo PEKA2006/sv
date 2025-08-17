@@ -1,132 +1,203 @@
 /* src/pages/ManagePortfolio.css */
 
+/* ==========================================================================
+   1. Base & Page Layout
+   ========================================================================== */
 .manage-portfolio-page {
-    padding: 60px 0;
+    padding: 8rem 0 4rem 0; /* Padding for fixed navbar */
     min-height: 100vh;
     background-color: #f4f7f6;
 }
-
 .page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 2rem;
     border-bottom: 1px solid #e0e0e0;
-    padding-bottom: 20px;
+    padding-bottom: 1.5rem;
 }
 .page-header h1 {
-    font-size: 1.8rem;
-    font-weight: 700;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-family: var(--font-heading);
+    color: var(--gni-blue);
 }
 .btn-back {
     background-color: #6c757d;
     color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.3s ease;
 }
 .btn-back:hover {
     background-color: #5a6268;
-    color: white;
+    transform: translateY(-2px);
 }
-
 .btn-add-new {
-    background-color: #0D6EFD;
+    background: linear-gradient(45deg, var(--gni-red), #ff7e5f);
     color: white;
     font-weight: 600;
-    margin-bottom: 30px;
+    margin-bottom: 2rem;
+    border: none;
+    border-radius: 50px;
+    padding: 0.8rem 1.8rem;
+    box-shadow: 0 5px 15px rgba(217, 35, 45, 0.3);
+    transition: all 0.3s ease;
+}
+.btn-add-new:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(217, 35, 45, 0.4);
+}
+.error-message {
+    color: #dc3545; background: #f8d7da; border: 1px solid #f5c6cb;
+    padding: 10px; border-radius: 5px; margin-bottom: 20px;
 }
 
-/* Form Modal Styles */
+/* ==========================================================================
+   2. Form Modal
+   ========================================================================== */
 .form-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1050;
+    backdrop-filter: blur(5px);
 }
 .form-content {
-    background: white;
-    padding: 40px;
-    border-radius: 15px;
-    width: 90%;
-    max-width: 700px;
-    position: relative;
+    background: white; padding: 2.5rem; border-radius: 15px;
+    width: 90%; max-width: 600px; position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
 }
 .btn-close-form {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: transparent;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
+    position: absolute; top: 1rem; right: 1rem;
+    background: transparent; border: none; font-size: 1.5rem;
+    cursor: pointer; color: #6c757d; transition: all 0.2s ease;
+}
+.btn-close-form:hover {
+    color: #333; transform: rotate(90deg);
 }
 .form-content h3 {
-    margin-bottom: 20px;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-heading);
+    color: var(--gni-blue);
 }
-.form-content form input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+.form-content form input,
+.form-content form select { /* Added select for category */
+    width: 100%; padding: 12px; margin-bottom: 1rem;
+    border: 1px solid #ccc; border-radius: 8px;
+    font-size: 1rem; transition: all 0.3s ease;
+}
+.form-content form input:focus,
+.form-content form select:focus {
+    outline: none; border-color: var(--gni-blue);
+    box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.2);
 }
 .btn-submit-form {
-    width: 100%;
-    padding: 12px;
-    background-color: #0D6EFD;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
+    width: 100%; padding: 12px;
+    background: var(--gni-blue); color: white;
+    border: none; border-radius: 8px;
+    font-weight: 600; font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.btn-submit-form:hover {
+    background: #0b3d91;
 }
 
-/* Table Styles */
-.portfolio-list-table-wrapper {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+/* ==========================================================================
+   3. ✅ Portfolio Grid Layout
+   ========================================================================== */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1.5rem;
 }
-.portfolio-list-table {
+.portfolio-card-admin {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+    overflow: hidden;
+    position: relative;
+}
+.portfolio-card-image {
     width: 100%;
-    border-collapse: collapse;
+    height: 250px;
+    object-fit: cover;
+    display: block;
 }
-.portfolio-list-table th,
-.portfolio-list-table td {
-    padding: 15px;
-    text-align: left;
-    border-bottom: 1px solid #e9ecef;
+.portfolio-card-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(18,18,18,0.9), transparent);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
-.portfolio-list-table th {
+.portfolio-card-admin:hover .portfolio-card-overlay {
+    opacity: 1;
+}
+.portfolio-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+}
+.portfolio-card-category {
+    font-size: 0.8rem;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gni-red);
+}
+.portfolio-card-actions {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
 }
 .btn-action {
     border: none;
-    background: transparent;
     cursor: pointer;
-    font-size: 1.1rem;
-    margin-right: 15px;
+    font-size: 1rem;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.8);
+    transition: all 0.2s ease;
 }
-.btn-edit {
-    color: #0D6EFD;
+.btn-action:hover {
+    background: white;
+    transform: scale(1.1);
 }
-.btn-delete {
-    color: #dc3545;
-}
-.btn-action[disabled] {
-    color: #adb5bd;
-    cursor: not-allowed;
-}
+.btn-edit { color: var(--gni-blue); }
+.btn-delete { color: var(--gni-red); }
 
-.error-message {
-    color: #dc3545;
-    background: #f8d7da;
-    border: 1px solid #f5c6cb;
-    padding: 10px;
-    border-radius: 5px;
-    margin-bottom: 20px;
+/* ==========================================================================
+   4. Responsive Styles
+   ========================================================================== */
+@media (max-width: 991px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 767px) {
+    .manage-portfolio-page { padding: 6rem 0 2rem 0; }
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .form-content { padding: 1.5rem; }
+}
+@media (max-width: 576px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
 }

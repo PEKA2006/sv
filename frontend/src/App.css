@@ -2,6 +2,12 @@
   text-align: center;
 }
 
+main {
+  /* Adjust this value to the exact height of your navbar */
+  padding-top: 80px; 
+}
+
+
 .App-logo {
   height: 40vmin;
   pointer-events: none;

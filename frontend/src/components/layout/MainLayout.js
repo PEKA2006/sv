@@ -7,7 +7,7 @@ const MainLayout = ({ children }) => {
   return (
     <div className="main-layout">
       <Navbar />
-      <main className="main-content">
+      <main>
         {children}
       </main>
        <Footer />

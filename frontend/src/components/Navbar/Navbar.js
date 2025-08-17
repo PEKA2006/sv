@@ -2,15 +2,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import './Navbar.css';
-import logo from '../../assets/images/svmedia.png'; // Make sure you have your logo in src/assets/images/
+import logo from '../../assets/images/svmedia.png';
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Function to run on scroll
   const handleScroll = () => {
     const offset = window.scrollY;
-    setScrolled(offset > 50); // Becomes true after scrolling 50px
+    setScrolled(offset > 50);
   };
 
   useEffect(() => {
@@ -20,8 +20,15 @@ function Navbar() {
     };
   }, []);
 
-  // Conditionally add the 'scrolled' class to the navbar
-  const navbarClasses = `navbar navbar-expand-lg navbar-dark fixed-top ${scrolled ? 'scrolled' : ''}`;
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.classList.add('no-scroll');
+    } else {
+      document.body.classList.remove('no-scroll');
+    }
+  }, [isMenuOpen]);
+
+  const navbarClasses = `navbar navbar-expand-lg fixed-top ${scrolled ? 'scrolled' : ''}`;
 
   return (
     <nav className={navbarClasses}>
@@ -32,15 +39,14 @@ function Navbar() {
         <button
           className="navbar-toggler"
           type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
           aria-controls="navbarNav"
-          aria-expanded="false"
+          aria-expanded={isMenuOpen}
           aria-label="Toggle navigation"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
           <span className="navbar-toggler-icon"></span>
         </button>
-        <div className="collapse navbar-collapse" id="navbarNav">
+        <div className={`collapse navbar-collapse ${isMenuOpen ? 'show' : ''}`} id="navbarNav">
           <ul className="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
             <li className="nav-item">
               <NavLink className="nav-link" to="/" end>Home</NavLink>
