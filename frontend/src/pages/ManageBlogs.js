@@ -93,7 +93,7 @@ const ManageBlogs = () => {
             <div className="container">
                 <div className="page-header">
                     <h1>Manage Blog Posts</h1>
-                    <Link to="/admin/dashboard" className="btn btn-back">Back to Dashboard</Link>
+                    <Link to="/admin-dashboard" className="btn btn-back">Back to Dashboard</Link>
                 </div>
 
                 <button onClick={() => { resetForm(); setIsFormVisible(true); }} className="btn btn-add-new">
